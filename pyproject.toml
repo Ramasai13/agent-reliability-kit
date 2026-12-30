@@ -1,0 +1,16 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "agent-reliability-kit"
+version = "0.1.0"
+description = "Retry budgets, circuit breakers, idempotent execution, and audit logs for AI agents that call real tools."
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+authors = [{ name = "Rama Sai Dandamudi" }]
+keywords = ["ai-agents", "reliability", "retries", "circuit-breaker", "idempotency"]
+
+[tool.setuptools.packages.find]
+where = ["src"]
