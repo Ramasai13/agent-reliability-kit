@@ -9,6 +9,7 @@ Agents retry, tools fail, and side effects do not undo themselves. This kit is t
 | **Retry budget** | A fixed "retry 3 times" multiplies load against a dependency that is already failing. A budget caps retries as a fraction of recent requests, so retries shrink when the downstream can least afford them. |
 | **Circuit breaker** | Stop queueing calls behind a dead tool. Fail fast, then probe with one trial call after a cooldown. |
 | **Idempotent execution** | The agent will call `send_email` twice. Key the call, store the first result, replay it for duplicates instead of re-executing. |
+| **Deterministic checks** | Schema, tool-permission, budget, and step-cap checks that run exactly, before any LLM-judge scoring. Most agent failures are boring and checkable. |
 | **Audit log** | Before an agent gets more autonomy it needs a record: who called what, with which arguments (hashed, not raw), outcome, and latency. Append-only JSONL. |
 
 ## Quick start
@@ -59,7 +60,7 @@ python3 -m unittest discover -s tests -v
 
 ## Roadmap
 
-- [ ] Deterministic eval checks (schema, budget, permission) before any LLM-judge scoring
+- [x] Deterministic eval checks (schema, budget, permission) before any LLM-judge scoring
 - [ ] Per-tool budgets and breaker metrics (Prometheus text format)
 - [ ] Async variants
 
