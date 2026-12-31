@@ -5,12 +5,30 @@ audit log. Standard library only.
 """
 
 from .audit import AuditLog, AuditRecord
+from .checks import (
+    CheckReport,
+    CheckResult,
+    check_budget,
+    check_field_types,
+    check_max_steps,
+    check_required_fields,
+    check_tool_permissions,
+    run_checks,
+)
 from .breaker import CircuitBreaker, CircuitOpenError
 from .idempotency import IdempotencyStore, idempotent
 from .retry import RetryBudget, RetryExhausted, retry_with_budget
 
 __all__ = [
     "AuditLog",
+    "CheckReport",
+    "CheckResult",
+    "check_budget",
+    "check_field_types",
+    "check_max_steps",
+    "check_required_fields",
+    "check_tool_permissions",
+    "run_checks",
     "AuditRecord",
     "CircuitBreaker",
     "CircuitOpenError",
